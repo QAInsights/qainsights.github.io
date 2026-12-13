@@ -5,14 +5,14 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>qainsights | naveenkumar namachivayam/</title>
-    
+
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="all,follow">
     <meta name="googlebot" content="index,follow,snippet,archive">
     <link rel="stylesheet" href="https://qainsights.github.io/hugo-theme-console/css/terminal-0.7.1.min.css">
     <link rel="stylesheet" href="https://qainsights.github.io/hugo-theme-console/css/animate-3.7.2.min.css">
     <link rel="stylesheet" href="https://qainsights.github.io/hugo-theme-console/css/console.css">
-    
+
       <!--[if lt IE 9]>
           <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
           <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
@@ -56,34 +56,169 @@
         
 <h1>About</h1>
 <p>
-My name is NaveenKumar Namachivayam. I am a performance engineer. I break stuffs. I know nothing.<a href="about/">(more)</a>
+My name is NaveenKumar Namachivayam. I am a Full Stack Developer. I break stuffs. I know nothing.<a href="about/">(more)</a>
 </p>
 <br/>
-<h1>Latest posts</h1>
-<div class="posts-list">
+<h1>Latest posts from QAInsights.com</h1>
+<div class="posts-list" id="latest-posts">
 
-    
+
         <div class="post">
-            <div class="date">Oct. 31, 2020</div>    
-            <h1><a href="https://qainsights.github.io/posts/performance-testing-certifications/" title="🔥 Performance Testing Certifications">🔥 Performance Testing Certifications</a></h1>
-            <p>This repository contains information about the performance testing and monitoring certifications.</p>
-        </div>    
-    
+            <div class="date">Dec. 11, 2026</div>
+            <h1><a href="https://qainsights.com/inference-perf-llm-load-testing/" title="inference-perf LLM Load Testing: Hands-On Guide to v0.7.1">inference-perf LLM Load Testing: Hands-On Guide to v0.7.1</a></h1>
+            <p>Learn how to run inference-perf LLM load testing with v0.7.1, measure TTFT and SLO goodput, expose Prometheus metrics, and convert vllm bench commands.</p>
+        </div>
+
         <div class="post">
-            <div class="date">Oct. 18, 2020</div>    
-            <h1><a href="https://qainsights.github.io/posts/jeval-for-jmeter/" title="JEval for JMeter">JEval for JMeter</a></h1>
-            <p>JEval helps you to evaluate your JMeter test plan and provides recommendation before you start your performance testing.</p>
-<p>It is a linter for JMeter.</p>
-        </div>    
-    
+            <div class="date">Dec. 9, 2026</div>
+            <h1><a href="https://qainsights.com/ai-coding-tools-directory-with-cost-calculator/" title="AI Coding Tools Directory with Cost Calculator: A Hands-On Tour of ai.dosa.dev">AI Coding Tools Directory with Cost Calculator: A Hands-On Tour of ai.dosa.dev</a></h1>
+            <p>Explore ai.dosa.dev, a free AI coding tools directory with cost calculator, 570+ curated tools, weekly trending stats, AI stacks, and a no-key REST API.</p>
+        </div>
+
         <div class="post">
-            <div class="date">Sep. 27, 2020</div>    
-            <h1><a href="https://qainsights.github.io/posts/perfaction-jmeter/" title="PerfAction JMeter">PerfAction JMeter</a></h1>
-            <p>This GitHub Action helps to automate performance testing using Apache JMeter and its plugins.</p>
-        </div>    
-    
+            <div class="date">Dec. 7, 2026</div>
+            <h1><a href="https://qainsights.com/feather-wand-free-ai-in-jmeter-no-api-key/" title="Feather Wand Free: Try AI in JMeter With No API Key">Feather Wand Free: Try AI in JMeter With No API Key</a></h1>
+            <p>Feather Wand Free gives JMeter users 10 AI chat messages with no API key. Install it from JMeter Plugins Manager and ask your first question in a minute.</p>
+        </div>
+
+        <div class="post">
+            <div class="date">Dec. 5, 2026</div>
+            <h1><a href="https://qainsights.com/llm-regression-testing/" title="LLM Regression Testing With Promptfoo Derived Metrics">LLM Regression Testing With Promptfoo Derived Metrics</a></h1>
+            <p>Run LLM regression testing with Promptfoo on Linux. Catch JSON schema drift, fix a derived metric formula, and check exit codes without an API key.</p>
+        </div>
+
+        <div class="post">
+            <div class="date">Dec. 4, 2026</div>
+            <h1><a href="https://qainsights.com/jmeter-docker-image-2026/" title="JMeter in Docker in 2026: What’s New in the qainsights/jmeter Image">JMeter in Docker in 2026: What’s New in the qainsights/jmeter Image</a></h1>
+            <p>How to run Apache JMeter 5.6.3 in Docker with qainsights/jmeter: multi-arch tags, a CSV test with HTML dashboard, runtime plugins, heap, PNG graphs, Compose and Kubernetes distributed mode, CI templates and cosign verification, all run for real.</p>
+        </div>
+
 
 </div>
+<p><a href="https://qainsights.com/">Read more at QAInsights.com</a></p>
+<script>
+(function () {
+    var container = document.getElementById('latest-posts');
+    if (!container || !window.fetch) {
+        return;
+    }
+
+    var feedUrl = 'https://qainsights.com/feed/';
+    var maxPosts = 5;
+
+    function firstParagraph(html) {
+        var template = document.createElement('template');
+        template.innerHTML = html || '';
+        var paragraph = template.content.querySelector('p');
+        return (paragraph ? paragraph.textContent : template.content.textContent).replace(/\s+/g, ' ').trim();
+    }
+
+    function formatDate(value) {
+        var normalizedValue = /^\d{4}-\d{2}-\d{2} /.test(value) ? value.replace(' ', 'T') + 'Z' : value;
+        var date = new Date(normalizedValue);
+        if (isNaN(date.getTime())) {
+            return '';
+        }
+        return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function postLink(value) {
+        try {
+            var url = new URL(value, 'https://qainsights.com/');
+            return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+        } catch (error) {
+            return '';
+        }
+    }
+
+    function renderPosts(posts) {
+        container.textContent = '';
+        posts.slice(0, maxPosts).forEach(function (post) {
+            var item = document.createElement('div');
+            item.className = 'post';
+
+            var date = document.createElement('div');
+            date.className = 'date';
+            date.textContent = formatDate(post.date || '');
+
+            var heading = document.createElement('h1');
+            var link = document.createElement('a');
+            link.href = postLink(post.link);
+            link.title = post.title || '';
+            link.textContent = post.title || 'Untitled post';
+            heading.appendChild(link);
+
+            var summary = document.createElement('p');
+            summary.textContent = firstParagraph(post.description);
+
+            item.appendChild(date);
+            item.appendChild(heading);
+            if (summary.textContent) {
+                item.appendChild(summary);
+            }
+            container.appendChild(item);
+        });
+    }
+
+    function readXmlFeed(xmlText) {
+        var xml = new DOMParser().parseFromString(xmlText, 'text/xml');
+        if (xml.querySelector('parsererror')) {
+            throw new Error('Invalid feed XML');
+        }
+        return Array.prototype.slice.call(xml.querySelectorAll('item')).map(function (item) {
+            function text(selector) {
+                var node = item.querySelector(selector);
+                return node ? node.textContent : '';
+            }
+            return {
+                title: text('title'),
+                link: text('link'),
+                date: text('pubDate'),
+                description: text('description')
+            };
+        });
+    }
+
+    function readJsonFeed(data) {
+        if (!data || data.status !== 'ok' || !Array.isArray(data.items)) {
+            throw new Error('Feed unavailable');
+        }
+        return data.items.map(function (item) {
+            return {
+                title: item.title,
+                link: item.link,
+                date: item.pubDate,
+                description: item.description
+            };
+        });
+    }
+
+    fetch(feedUrl)
+        .then(function (response) {
+            if (!response.ok) {
+                throw new Error('Direct feed unavailable');
+            }
+            return response.text().then(readXmlFeed);
+        })
+        .catch(function () {
+            var proxyUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(feedUrl);
+            return fetch(proxyUrl).then(function (response) {
+                if (!response.ok) {
+                    throw new Error('Feed proxy unavailable');
+                }
+                return response.json().then(readJsonFeed);
+            });
+        })
+        .then(function (posts) {
+            if (posts.length) {
+                renderPosts(posts);
+            }
+        })
+        .catch(function () {
+            container.dataset.feedStatus = 'unavailable';
+        });
+}());
+</script>
 
 
         <div class="footer">
