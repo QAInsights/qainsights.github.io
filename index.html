@@ -28,6 +28,12 @@
 <meta name="twitter:title" content="qainsights | naveenkumar namachivayam"/>
 <meta name="twitter:description" content=""/>
 
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#00b1b1">
 </head>
 <body class="terminal">
     <div class="container">
@@ -60,7 +66,7 @@ My name is NaveenKumar Namachivayam. I am a Full Stack Developer. I break stuffs
 </p>
 <br/>
 <h1>Latest posts from QAInsights.com</h1>
-<div class="posts-list" id="latest-posts">
+<div class="posts-list" id="latest-posts" data-qainsights-feed data-initial-count="5" data-batch-size="5">
 
 
         <div class="post">
@@ -96,129 +102,7 @@ My name is NaveenKumar Namachivayam. I am a Full Stack Developer. I break stuffs
 
 </div>
 <p><a href="https://qainsights.com/">Read more at QAInsights.com</a></p>
-<script>
-(function () {
-    var container = document.getElementById('latest-posts');
-    if (!container || !window.fetch) {
-        return;
-    }
-
-    var feedUrl = 'https://qainsights.com/feed/';
-    var maxPosts = 5;
-
-    function firstParagraph(html) {
-        var template = document.createElement('template');
-        template.innerHTML = html || '';
-        var paragraph = template.content.querySelector('p');
-        return (paragraph ? paragraph.textContent : template.content.textContent).replace(/\s+/g, ' ').trim();
-    }
-
-    function formatDate(value) {
-        var normalizedValue = /^\d{4}-\d{2}-\d{2} /.test(value) ? value.replace(' ', 'T') + 'Z' : value;
-        var date = new Date(normalizedValue);
-        if (isNaN(date.getTime())) {
-            return '';
-        }
-        return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    }
-
-    function postLink(value) {
-        try {
-            var url = new URL(value, 'https://qainsights.com/');
-            return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
-        } catch (error) {
-            return '';
-        }
-    }
-
-    function renderPosts(posts) {
-        container.textContent = '';
-        posts.slice(0, maxPosts).forEach(function (post) {
-            var item = document.createElement('div');
-            item.className = 'post';
-
-            var date = document.createElement('div');
-            date.className = 'date';
-            date.textContent = formatDate(post.date || '');
-
-            var heading = document.createElement('h1');
-            var link = document.createElement('a');
-            link.href = postLink(post.link);
-            link.title = post.title || '';
-            link.textContent = post.title || 'Untitled post';
-            heading.appendChild(link);
-
-            var summary = document.createElement('p');
-            summary.textContent = firstParagraph(post.description);
-
-            item.appendChild(date);
-            item.appendChild(heading);
-            if (summary.textContent) {
-                item.appendChild(summary);
-            }
-            container.appendChild(item);
-        });
-    }
-
-    function readXmlFeed(xmlText) {
-        var xml = new DOMParser().parseFromString(xmlText, 'text/xml');
-        if (xml.querySelector('parsererror')) {
-            throw new Error('Invalid feed XML');
-        }
-        return Array.prototype.slice.call(xml.querySelectorAll('item')).map(function (item) {
-            function text(selector) {
-                var node = item.querySelector(selector);
-                return node ? node.textContent : '';
-            }
-            return {
-                title: text('title'),
-                link: text('link'),
-                date: text('pubDate'),
-                description: text('description')
-            };
-        });
-    }
-
-    function readJsonFeed(data) {
-        if (!data || data.status !== 'ok' || !Array.isArray(data.items)) {
-            throw new Error('Feed unavailable');
-        }
-        return data.items.map(function (item) {
-            return {
-                title: item.title,
-                link: item.link,
-                date: item.pubDate,
-                description: item.description
-            };
-        });
-    }
-
-    fetch(feedUrl)
-        .then(function (response) {
-            if (!response.ok) {
-                throw new Error('Direct feed unavailable');
-            }
-            return response.text().then(readXmlFeed);
-        })
-        .catch(function () {
-            var proxyUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(feedUrl);
-            return fetch(proxyUrl).then(function (response) {
-                if (!response.ok) {
-                    throw new Error('Feed proxy unavailable');
-                }
-                return response.json().then(readJsonFeed);
-            });
-        })
-        .then(function (posts) {
-            if (posts.length) {
-                renderPosts(posts);
-            }
-        })
-        .catch(function () {
-            container.dataset.feedStatus = 'unavailable';
-        });
-}());
-</script>
+<script src="/js/qainsights-feed.js"></script>
 
 
         <div class="footer">
