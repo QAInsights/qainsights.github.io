@@ -113,7 +113,7 @@
         var batchSize = parseInt(container.getAttribute('data-batch-size'), 10) || 5;
         var posts = [];
         var renderedCount = 0;
-        var observer = null;
+        var userHasScrolled = false;
         var sentinel = document.createElement('div');
         sentinel.className = 'feed-sentinel';
         sentinel.setAttribute('aria-hidden', 'true');
@@ -124,10 +124,7 @@
         }
 
         function stopWatching() {
-            if (observer) {
-                observer.disconnect();
-            }
-            window.removeEventListener('scroll', loadMoreIfVisible);
+            window.removeEventListener('scroll', handleScroll);
             window.removeEventListener('resize', loadMoreIfVisible);
             sentinel.remove();
         }
@@ -147,13 +144,18 @@
         }
 
         function loadMoreIfVisible() {
-            if (!posts.length || allPostsRendered()) {
+            if (!userHasScrolled || !posts.length || allPostsRendered()) {
                 return;
             }
             var viewportHeight = window.innerHeight || document.documentElement.clientHeight;
             if (sentinel.getBoundingClientRect().top < viewportHeight + 100) {
                 appendBatch(batchSize);
             }
+        }
+
+        function handleScroll() {
+            userHasScrolled = true;
+            loadMoreIfVisible();
         }
 
         fetchFeed()
@@ -167,17 +169,9 @@
                 container.textContent = '';
                 appendBatch(initialCount);
 
-                if (!allPostsRendered() && 'IntersectionObserver' in window) {
-                    observer = new IntersectionObserver(function (entries) {
-                        entries.forEach(function (entry) {
-                            if (entry.isIntersecting) {
-                                appendBatch(batchSize);
-                            }
-                        });
-                    }, { rootMargin: '100px 0px' });
-                    observer.observe(sentinel);
-                } else if (!allPostsRendered()) {
-                    window.addEventListener('scroll', loadMoreIfVisible, { passive: true });
+                if (!allPostsRendered()) {
+                    userHasScrolled = (window.pageYOffset || document.documentElement.scrollTop) > 0;
+                    window.addEventListener('scroll', handleScroll, { passive: true });
                     window.addEventListener('resize', loadMoreIfVisible);
                     loadMoreIfVisible();
                 }
